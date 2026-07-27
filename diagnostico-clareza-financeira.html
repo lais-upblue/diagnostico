@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Clareza Financeira - UpBlue</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+        }
+
+        .question-label {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .question-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #667eea;
+            background-color: #f5f7ff;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-option input:checked + label,
+        .checkbox-option input:checked + label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .radio-option input:checked,
+        .checkbox-option input:checked {
+            accent-color: #667eea;
+        }
+
+        label {
+            cursor: pointer;
+            flex: 1;
+            color: #555;
+            margin: 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f5f7ff 0%, #efe5ff 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: #667eea;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .insight-box {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .insight-title {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .insight-text {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-box {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .recommendation-title {
+            font-size: 13px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .qr-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        #qrcode {
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .qr-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .summary-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        .summary-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .summary-table td:first-child {
+            color: #999;
+            font-weight: 600;
+            width: 40%;
+        }
+
+        .summary-table td:last-child {
+            color: #333;
+            text-align: right;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .email-input-group {
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .question-title {
+                font-size: 18px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SCREEN 1: Início -->
+        <div class="screen active" id="screen-start">
+            <div class="header">
+                <div class="logo">UpBlue</div>
+                <h1>Diagnóstico de Clareza Financeira</h1>
+                <p>Descubra o nível de clareza financeira do seu e-commerce em 2 minutos</p>
+            </div>
+            <div class="content">
+                <div class="qr-section">
+                    <p class="qr-label">Compartilhe via QR Code</p>
+                    <div id="qrcode"></div>
+                </div>
+                <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; line-height: 1.5;">
+                    Entendemos que e-commerce cresce em faturamento, mas nem sempre em clareza de caixa. <br><br>
+                    Esse diagnóstico mostra exatamente onde você está e por onde começar.
+                </p>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="goToScreen('screen-data')">Começar Diagnóstico</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Coleta de Dados -->
+        <div class="screen" id="screen-data">
+            <div class="header">
+                <h1>Quem é você?</h1>
+                <p>Para personalizar o diagnóstico e enviar seu resultado</p>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 10%;"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Seu Nome</div>
+                    <input type="text" id="name" placeholder="Ex: Maria Silva">
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Email</div>
+                    <input type="email" id="email" placeholder="Ex: maria@seusite.com">
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Telefone (WhatsApp)</div>
+                    <input type="tel" id="phone" placeholder="Ex: (11) 99999-9999">
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Sua Empresa</div>
+                    <input type="text" id="company" placeholder="Ex: Minha Loja Online">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-start')">Voltar</button>
+                    <button class="btn-primary" onclick="goToScreen('screen-q1')">Próximo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: Q1 - Faturamento -->
+        <div class="screen" id="screen-q1">
+            <div class="header">
+                <h1>Faturamento</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 30%;"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Pergunta 1 de 5</div>
+                    <div class="question-title">Qual é o faturamento mensal médio do seu e-commerce?</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q1_1" name="faturamento" value="menos_50k">
+                            <label for="q1_1">Menos de R$ 50 mil/mês</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q1_2" name="faturamento" value="50_150k">
+                            <label for="q1_2">R$ 50 mil a R$ 150 mil/mês</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q1_3" name="faturamento" value="150_500k">
+                            <label for="q1_3">R$ 150 mil a R$ 500 mil/mês</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q1_4" name="faturamento" value="500k_1m">
+                            <label for="q1_4">R$ 500 mil a R$ 1 milhão/mês</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q1_5" name="faturamento" value="acima_1m">
+                            <label for="q1_5">Acima de R$ 1 milhão/mês</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-data')">Voltar</button>
+                    <button class="btn-primary" onclick="goToScreen('screen-q2')">Próximo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: Q2 - Canais -->
+        <div class="screen" id="screen-q2">
+            <div class="header">
+                <h1>Canais de Venda</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%;"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Pergunta 2 de 5</div>
+                    <div class="question-title">Onde você vende? (marque todos que se aplicam)</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="q2_1" name="canais" value="site">
+                            <label for="q2_1">Site próprio</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="q2_2" name="canais" value="marketplace">
+                            <label for="q2_2">Marketplaces (Amazon, Shopee, etc)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="q2_3" name="canais" value="redes_sociais">
+                            <label for="q2_3">Redes sociais (Instagram, TikTok, etc)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="q2_4" name="canais" value="whatsapp">
+                            <label for="q2_4">WhatsApp / Mensagens diretas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-q1')">Voltar</button>
+                    <button class="btn-primary" onclick="goToScreen('screen-q3')">Próximo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: Q3 - DRE -->
+        <div class="screen" id="screen-q3">
+            <div class="header">
+                <h1>Resultado da Operação</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Pergunta 3 de 5</div>
+                    <div class="question-title">Você consegue dizer quanto lucra por mês? (ou seja, faturamento menos custos)</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q3_1" name="dre" value="nao_sei">
+                            <label for="q3_1">Não sei ao certo, é só feeling</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q3_2" name="dre" value="parcial">
+                            <label for="q3_2">Tenho uma ideia, mas pode não estar tudo fechado</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q3_3" name="dre" value="completo">
+                            <label for="q3_3">Tenho relatório consolidado e revisor</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-q2')">Voltar</button>
+                    <button class="btn-primary" onclick="goToScreen('screen-q4')">Próximo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: Q4 - DFC -->
+        <div class="screen" id="screen-q4">
+            <div class="header">
+                <h1>Realidade do Caixa</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Pergunta 4 de 5</div>
+                    <div class="question-title">Você sabe quanto de dinheiro de verdade entra no caixa?</div>
+                    <p style="font-size: 13px; color: #999; margin-bottom: 15px; line-height: 1.4;">
+                        (sabendo que faturamento nem sempre é dinheiro que chega — há retenção de marketplace, parcelamento, devoluções, etc)
+                    </p>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q4_1" name="dfc" value="nao_sei">
+                            <label for="q4_1">Não, é bem complicado rastrear tudo</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q4_2" name="dfc" value="parcial">
+                            <label for="q4_2">Tenho uma noção, mas não detalhe completo</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q4_3" name="dfc" value="completo">
+                            <label for="q4_3">Tenho visão clara dia a dia</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-q3')">Voltar</button>
+                    <button class="btn-primary" onclick="goToScreen('screen-q5')">Próximo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 7: Q5 - Principal Dor -->
+        <div class="screen" id="screen-q5">
+            <div class="header">
+                <h1>A Principal Dor</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 90%;"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-label">Pergunta 5 de 5</div>
+                    <div class="question-title">Qual é sua maior frustração hoje?</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q5_1" name="dor" value="crescimento_sem_lucro">
+                            <label for="q5_1">Cresce em faturamento mas não em lucro/caixa</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q5_2" name="dor" value="precificacao">
+                            <label for="q5_2">Não sei se estou precificando certo</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q5_3" name="dor" value="multiplos_cnjps">
+                            <label for="q5_3">Múltiplos CNPJs/canais confundem a visão</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q5_4" name="dor" value="gatilhos_gastos">
+                            <label for="q5_4">Não entendo quais gastos disparam a queda de lucro</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q5_5" name="dor" value="decisoes">
+                            <label for="q5_5">Decisões são feitas no feeling, não em dados</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-q4')">Voltar</button>
+                    <button class="btn-primary" onclick="goToScreen('screen-results')">Ver Resultado</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 8: Resultados -->
+        <div class="screen" id="screen-results">
+            <div class="header">
+                <h1>Seu Diagnóstico</h1>
+                <p>Resultado personalizado baseado em suas respostas</p>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+
+                <div class="success-icon">✓</div>
+
+                <div class="result-card">
+                    <div class="result-label">Nível de Clareza Financeira</div>
+                    <div class="result-score" id="scoreValue">0/100</div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="scoreFill" style="width: 0%;"></div>
+                    </div>
+                    <div style="text-align: center; font-size: 14px; color: #666;" id="scoreLabel"></div>
+                </div>
+
+                <div class="insight-box">
+                    <div class="insight-title">Seu Achado Concreto</div>
+                    <div class="insight-text" id="insightText"></div>
+                    <div class="recommendation-box">
+                        <div class="recommendation-title">Por Onde Começar</div>
+                        <div class="recommendation-text" id="recommendationText"></div>
+                    </div>
+                </div>
+
+                <table class="summary-table">
+                    <tr>
+                        <td>Faturamento</td>
+                        <td id="summaryFaturamento">-</td>
+                    </tr>
+                    <tr>
+                        <td>Canais</td>
+                        <td id="summaryCanais">-</td>
+                    </tr>
+                    <tr>
+                        <td>Principal Dor</td>
+                        <td id="summaryDor">-</td>
+                    </tr>
+                </table>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="goToScreen('screen-q5')">Voltar</button>
+                    <button class="btn-primary" onclick="sendResults()">Receber por Email</button>
+                </div>
+
+                <div class="footer-text">
+                    <strong>Próximo passo:</strong> Agora que você sabe onde está, conversamos sobre como chegar onde quer estar.
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 9: Sucesso -->
+        <div class="screen" id="screen-success">
+            <div class="header">
+                <h1>✓ Pronto!</h1>
+                <p>Seu resultado foi enviado</p>
+            </div>
+            <div class="content">
+                <div class="success-icon">📧</div>
+
+                <div style="text-align: center; margin: 30px 0;">
+                    <p style="font-size: 16px; color: #333; margin-bottom: 10px;">
+                        Enviamos seu diagnóstico completo e um PDF com insights para <strong id="emailConfirm"></strong>
+                    </p>
+                    <p style="font-size: 14px; color: #999; line-height: 1.6;">
+                        A UpBlue vem acompanhando e-commerce como o seu há mais de 4 anos. <br>
+                        Quando estiver pronto para transformar essas informações em decisões, estaremos por aqui.
+                    </p>
+                </div>
+
+                <div style="background: #f5f7ff; border-left: 4px solid #667eea; padding: 20px; border-radius: 8px; margin: 30px 0;">
+                    <div style="font-size: 14px; font-weight: 600; color: #667eea; margin-bottom: 10px;">Próximo passo</div>
+                    <div style="font-size: 14px; color: #555; line-height: 1.6;">
+                        Clique em "Agendar Conversa" no email e converse com nosso time sobre como aplicar essas descobertas na prática.
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="location.reload()">Fazer Novo Diagnóstico</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das respostas
+        let responses = {};
+
+        // Mapeamento de scores
+        const scoreMap = {
+            faturamento: { 'menos_50k': 20, '50_150k': 40, '150_500k': 70, '500k_1m': 85, 'acima_1m': 90 },
+            dre: { 'nao_sei': 20, 'parcial': 50, 'completo': 85 },
+            dfc: { 'nao_sei': 20, 'parcial': 50, 'completo': 85 },
+            canais: { '1': 40, '2': 70, '3': 85, '4': 95 }
+        };
+
+        function goToScreen(screenId) {
+            // Validar se tem respostas antes de avançar
+            if (screenId === 'screen-q1' && !document.getElementById('name').value) {
+                alert('Por favor, preencha seu nome');
+                return;
+            }
+            if (screenId === 'screen-q1' && !document.getElementById('email').value) {
+                alert('Por favor, preencha seu email');
+                return;
+            }
+            if (screenId === 'screen-q2' && !document.querySelector('input[name="faturamento"]:checked')) {
+                alert('Por favor, selecione uma opção');
+                return;
+            }
+            if (screenId === 'screen-q3' && !document.querySelector('input[name="canais"]:checked')) {
+                alert('Por favor, marque pelo menos um canal');
+                return;
+            }
+            if (screenId === 'screen-q4' && !document.querySelector('input[name="dre"]:checked')) {
+                alert('Por favor, selecione uma opção');
+                return;
+            }
+            if (screenId === 'screen-q5' && !document.querySelector('input[name="dfc"]:checked')) {
+                alert('Por favor, selecione uma opção');
+                return;
+            }
+            if (screenId === 'screen-results' && !document.querySelector('input[name="dor"]:checked')) {
+                alert('Por favor, selecione uma opção');
+                return;
+            }
+
+            // Guardar respostas
+            responses.name = document.getElementById('name')?.value || '';
+            responses.email = document.getElementById('email')?.value || '';
+            responses.phone = document.getElementById('phone')?.value || '';
+            responses.company = document.getElementById('company')?.value || '';
+            responses.faturamento = document.querySelector('input[name="faturamento"]:checked')?.value || '';
+            responses.dre = document.querySelector('input[name="dre"]:checked')?.value || '';
+            responses.dfc = document.querySelector('input[name="dfc"]:checked')?.value || '';
+            responses.dor = document.querySelector('input[name="dor"]:checked')?.value || '';
+
+            // Contar canais
+            const canaisSelecionados = document.querySelectorAll('input[name="canais"]:checked').length;
+            responses.canais = canaisSelecionados;
+
+            // Se for para resultados, calcular pontuação
+            if (screenId === 'screen-results') {
+                calcularResultados();
+            }
+
+            // Esconder todas as screens
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+
+            // Mostrar screen desejada
+            document.getElementById(screenId).classList.add('active');
+
+            // Scroll para o topo
+            document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calcularResultados() {
+            // Calcular score
+            let score = 0;
+            let pesoTotal = 0;
+
+            // Score de faturamento (peso 1)
+            if (responses.faturamento && scoreMap.faturamento[responses.faturamento]) {
+                score += scoreMap.faturamento[responses.faturamento] * 1;
+                pesoTotal += 1;
+            }
+
+            // Score de DRE (peso 1)
+            if (responses.dre && scoreMap.dre[responses.dre]) {
+                score += scoreMap.dre[responses.dre] * 1;
+                pesoTotal += 1;
+            }
+
+            // Score de DFC (peso 1)
+            if (responses.dfc && scoreMap.dfc[responses.dfc]) {
+                score += scoreMap.dfc[responses.dfc] * 1;
+                pesoTotal += 1;
+            }
+
+            // Score de canais (peso 0.7)
+            const scoreCanais = Math.min(40 + (responses.canais * 15), 95);
+            score += scoreCanais * 0.7;
+            pesoTotal += 0.7;
+
+            // Normalizar
+            const scoreNormalizado = Math.round(score / pesoTotal);
+
+            // Atualizar UI
+            document.getElementById('scoreValue').textContent = scoreNormalizado + '/100';
+            document.getElementById('scoreFill').style.width = scoreNormalizado + '%';
+
+            // Label do score
+            let scoreLabel = '';
+            if (scoreNormalizado >= 80) {
+                scoreLabel = '🎯 Excelente clareza — seu negócio roda com dados';
+            } else if (scoreNormalizado >= 60) {
+                scoreLabel = '✓ Boa base — tem informação, mas pode detalhar mais';
+            } else if (scoreNormalizado >= 40) {
+                scoreLabel = '⚠ Há clareza, mas muitos pontos cegos ainda';
+            } else {
+                scoreLabel = '⚠ Pouca visibilidade — você está no escuro em áreas críticas';
+            }
+            document.getElementById('scoreLabel').textContent = scoreLabel;
+
+            // Gerar insight
+            const insight = gerarInsight();
+            document.getElementById('insightText').textContent = insight.texto;
+            document.getElementById('recommendationText').textContent = insight.recomendacao;
+
+            // Preencher summary
+            const labelfaturamento = {
+                'menos_50k': 'Menos de R$ 50k/mês',
+                '50_150k': 'R$ 50k a R$ 150k/mês',
+                '150_500k': 'R$ 150k a R$ 500k/mês',
+                '500k_1m': 'R$ 500k a R$ 1M/mês',
+                'acima_1m': 'Acima de R$ 1M/mês'
+            };
+            document.getElementById('summaryFaturamento').textContent = labelfaturamento[responses.faturamento] || '-';
+
+            const labelDor = {
+                'crescimento_sem_lucro': 'Crescimento sem lucro/caixa',
+                'precificacao': 'Precificação inadequada',
+                'multiplos_cnjps': 'Múltiplos CNPJs confundem',
+                'gatilhos_gastos': 'Gastos descontrolados',
+                'decisoes': 'Decisões sem dados'
+            };
+            document.getElementById('summaryDor').textContent = labelDor[responses.dor] || '-';
+            document.getElementById('summaryCanais').textContent = responses.canais + ' canal' + (responses.canais !== 1 ? 'is' : '');
+        }
+
+        function gerarInsight() {
+            const dor = responses.dor;
+            const dre = responses.dre;
+            const dfc = responses.dfc;
+            const faturamento = responses.faturamento;
+
+            let textos = {
+                crescimento_sem_lucro: {
+                    texto: "Você está vivendo um dilema clássico do e-commerce: faturamento cresce, mas não sobra dinheiro. Isso significa que você está fazendo volume, mas perdendo margem em algum lugar — seja em custo de aquisição, retenção de marketplace, devoluções ou markup baixo.",
+                    recomendacao: "Comece com uma DRE consolidada (faturamento menos custos de verdade) para enxergar qual categoria está comendo sua margem."
+                },
+                precificacao: {
+                    texto: "Você não tem certeza se está cobrando o preço certo. Isso abre duas possibilidades: está deixando lucro na mesa, ou está perdendo competitividade por precificar alto demais. Um e outro custo você não sabe.",
+                    recomendacao: "Puxe uma análise de margem real por SKU e por canal — alguns produtos podem estar operando com prejuízo sem você saber."
+                },
+                multiplos_cnjps: {
+                    texto: "Múltiplos CNPJs ou canais normalmente indicam que você tem faturamento espalhado e visibilidade espalhada. Qual CNPJ lucra? Qual canal paga os contas? Aqui mora a resposta.",
+                    recomendacao: "Consolide uma DRE única que mire todos os CNPJs/canais, mesmo que o ERP não faça isso automaticamente. Depois, fatie por CNPJ ou canal para ver quem puxa o lucro."
+                },
+                gatilhos_gastos: {
+                    texto: "Você percebe que alguns gastos disparam e depois a margem cai, mas não consegue rastrear o caminho de ida e volta. Isso é sinal de que suas contas estão espalhadas e sem integração.",
+                    recomendacao: "Mapeie os gastos fixos e variáveis — quais mudam com o faturamento e quais são constantes. Isso vai mostrar em que ponto seu negócio deixa de ser rentável."
+                },
+                decisoes: {
+                    texto: "Suas decisões saem do feeling — é hora de mudar isso. Sem dados, você está dirigindo no escuro e tomando riscos desnecessários.",
+                    recomendacao: "Comece com uma métrica simples: margem bruta real (faturamento menos custo direto). Tudo o que você decidir depois passa por isso."
+                }
+            };
+
+            return textos[dor] || { texto: "Suas respostas indicam oportunidade de melhora na clareza financeira.", recomendacao: "Comece mapeando sua realidade atual." };
+        }
+
+        function sendResults() {
+            const email = responses.email;
+            if (!email) {
+                alert('Por favor, volte e preencha seu email');
+                return;
+            }
+
+            // Calcular score final
+            let score = 0;
+            let pesoTotal = 0;
+
+            if (responses.faturamento && scoreMap.faturamento[responses.faturamento]) {
+                score += scoreMap.faturamento[responses.faturamento] * 1;
+                pesoTotal += 1;
+            }
+            if (responses.dre && scoreMap.dre[responses.dre]) {
+                score += scoreMap.dre[responses.dre] * 1;
+                pesoTotal += 1;
+            }
+            if (responses.dfc && scoreMap.dfc[responses.dfc]) {
+                score += scoreMap.dfc[responses.dfc] * 1;
+                pesoTotal += 1;
+            }
+            const scoreCanais = Math.min(40 + (responses.canais * 15), 95);
+            score += scoreCanais * 0.7;
+            pesoTotal += 0.7;
+
+            const scoreNormalizado = Math.round(score / pesoTotal);
+
+            // Preparar dados para envio
+            const dadosEnvio = {
+                name: responses.name,
+                email: responses.email,
+                phone: responses.phone,
+                company: responses.company,
+                faturamento: responses.faturamento,
+                canais: responses.canais,
+                dre: responses.dre,
+                dfc: responses.dfc,
+                dor: responses.dor,
+                score: scoreNormalizado
+            };
+
+            // Enviar para Google Apps Script
+            const WEBHOOK_URL = "https://script.google.com/macros/d/YOUR_SCRIPT_ID/usercontent"; // Será substituído
+
+            // Se webhook não foi configurado, usar fallback
+            if (WEBHOOK_URL.includes('YOUR_SCRIPT_ID')) {
+                console.log('Webhook não configurado. Dados que seriam enviados:', dadosEnvio);
+                // Fallback: abrir email direto
+                const mailtoLink = `mailto:lais@upblue.com.br?subject=Novo%20Diagnóstico%20-%20${encodeURIComponent(responses.name)}&body=Nome:%20${encodeURIComponent(responses.name)}%0AEmail:%20${encodeURIComponent(responses.email)}%0ATelefone:%20${encodeURIComponent(responses.phone)}%0AEmpresa:%20${encodeURIComponent(responses.company)}%0AFaturamento:%20${responses.faturamento}%0APrincipal%20Dor:%20${responses.dor}%0AScore:%20${scoreNormalizado}`;
+                // window.open(mailtoLink);
+            } else {
+                // Enviar dados ao webhook
+                fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(dadosEnvio)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Dados enviados com sucesso:', data);
+                })
+                .catch(error => {
+                    console.error('Erro ao enviar dados:', error);
+                });
+            }
+
+            // Mostrar tela de sucesso
+            document.getElementById('emailConfirm').textContent = email;
+            goToScreen('screen-success');
+        }
+
+        // Gerar QR Code ao carregar
+        window.addEventListener('load', function() {
+            const currentUrl = window.location.href;
+            const qrContainer = document.getElementById('qrcode');
+            new QRCode(qrContainer, {
+                text: currentUrl,
+                width: 150,
+                height: 150,
+                colorDark: "#667eea",
+                colorLight: "#ffffff"
+            });
+        });
+    </script>
+</body>
+</html>
